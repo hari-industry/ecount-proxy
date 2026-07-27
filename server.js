@@ -27,7 +27,13 @@ const express = require('express');
 const cors = require('cors');
 
 const app = express();
-app.use(cors());
+const corsOptions = {
+  origin: true, // 요청 보낸 출처를 그대로 허용 (file://로 연 페이지의 'null' origin 포함)
+  methods: ['GET', 'POST', 'OPTIONS'],
+  allowedHeaders: ['Content-Type'],
+};
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions)); // 프리플라이트(OPTIONS) 요청을 확실히 처리
 app.use(express.json({ limit: '2mb' }));
 
 const {
